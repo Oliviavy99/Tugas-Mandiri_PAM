@@ -20,6 +20,13 @@ suspend fun fetchUserPosts(userId: String): List<String> {
     return listOf("Post 1", "Post 2", "Post 3")
 }
 
+suspend fun muatDetail(): String {
+    return withContext(Dispatchers.IO) {
+        delay(1000)
+        "Detail laporan berhasil dimuat"
+    }
+}
+
 @Composable
 fun App() {
     var hasil by remember { mutableStateOf("Tekan tombol untuk mulai") }
