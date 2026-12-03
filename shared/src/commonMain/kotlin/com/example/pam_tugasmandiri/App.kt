@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.time.TimeSource
 import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.model.label
+import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 
 // Mengambil data profil pengguna
 suspend fun fetchUserProfile(userId: String): String {
@@ -134,6 +135,12 @@ fun App() {
                         keluaranFilterMap += status + "\n"
                     }
 
+                    var keluaranPantau = ""
+
+                    SumberLaporanPalsu.pantau().collect { laporan ->
+                        keluaranPantau += laporan.status.label() + "\n"
+                    }
+
                     // Menampilkan seluruh hasil
                     hasil = """
                         HASIL PARALEL
@@ -152,6 +159,9 @@ fun App() {
 
                         HASIL FILTER DAN MAP
                         $keluaranFilterMap
+                        
+                        HASIL PANTAU LAPORAN
+                        $keluaranPantau
                     """.trimIndent()
                 }
             }) {
