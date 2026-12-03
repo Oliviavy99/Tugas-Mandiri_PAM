@@ -8,21 +8,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
-import kotlin.time.TimeSource
 import kotlinx.coroutines.flow.*
+import kotlin.time.TimeSource
 import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.model.label
 
+// Mengambil data profil pengguna
 suspend fun fetchUserProfile(userId: String): String {
     delay(1000)
     return "User: John Doe"
 }
 
+// Mengambil data postingan pengguna
 suspend fun fetchUserPosts(userId: String): List<String> {
     delay(1500)
     return listOf("Post 1", "Post 2", "Post 3")
 }
 
+// Memuat detail laporan menggunakan Dispatchers.IO
 suspend fun muatDetail(): String {
     return withContext(Dispatchers.IO) {
         delay(1000)
@@ -30,6 +33,7 @@ suspend fun muatDetail(): String {
     }
 }
 
+// Membuat Flow status laporan
 fun pantauStatus(): Flow<StatusLaporan> = flow {
     emit(StatusLaporan.Baru)
     delay(500)
@@ -37,9 +41,13 @@ fun pantauStatus(): Flow<StatusLaporan> = flow {
     delay(500)
     emit(StatusLaporan.Selesai("Laporan selesai"))
 }
+
 @Composable
 fun App() {
-    var hasil by remember { mutableStateOf("Tekan tombol untuk mulai") }
+    var hasil by remember {
+        mutableStateOf("Tekan tombol untuk mulai")
+    }
+
     val scope = rememberCoroutineScope()
 
     MaterialTheme {
@@ -51,68 +59,107 @@ fun App() {
             verticalArrangement = Arrangement.Center
         ) {
             Text("Coroutines Dasar")
+
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(onClick = {
                 scope.launch {
-                    val parallelTime = kotlin.time.TimeSource.Monotonic.markNow()
 
-                    val profile = async { fetchUserProfile("1") }
-                    val posts = async { fetchUserPosts("1") }
+                    // PART 2: Perbandingan Paralel dan Berurutan
+                    val parallelTime = TimeSource.Monotonic.markNow()
+
+                    val profile = async {
+                        fetchUserProfile("1")
+                    }
+
+                    val posts = async {
+                        fetchUserPosts("1")
+                    }
 
                     val hasilProfile = profile.await()
                     val hasilPosts = posts.await()
 
-                    val waktuParalel = parallelTime.elapsedNow().inWholeMilliseconds
+                    val waktuParalel =
+                        parallelTime.elapsedNow().inWholeMilliseconds
 
-                    val sequentialTime = kotlin.time.TimeSource.Monotonic.markNow()
+                    val sequentialTime = TimeSource.Monotonic.markNow()
 
                     val profile2 = fetchUserProfile("1")
                     val posts2 = fetchUserPosts("1")
 
-                    val waktuBerurutan = sequentialTime.elapsedNow().inWholeMilliseconds
+                    val waktuBerurutan =
+                        sequentialTime.elapsedNow().inWholeMilliseconds
 
                     hasil = """
-            HASIL PARALEL
-            $hasilProfile
-            $hasilPosts
-            Waktu: ${waktuParalel}ms
+                        HASIL PARALEL
+                        $hasilProfile
+                        $hasilPosts
+                        Waktu: ${waktuParalel}ms
 
-            HASIL BERURUTAN
-            $profile2
-            $posts2
-            Waktu: ${waktuBerurutan}ms
-        """.trimIndent()
+                        HASIL BERURUTAN
+                        $profile2
+                        $posts2
+                        Waktu: ${waktuBerurutan}ms
+                    """.trimIndent()
+
+                    // PART 3 NOMOR 1: Flow collect dua kali
                     val aliran = pantauStatus()
                     var keluaranFlow = ""
 
                     val mulaiFlow = TimeSource.Monotonic.markNow()
 
                     keluaranFlow += "Collect pertama:\n"
+
                     aliran.collect { status ->
                         keluaranFlow += status.label() + "\n"
                     }
 
                     keluaranFlow += "\nCollect kedua:\n"
+
                     aliran.collect { status ->
                         keluaranFlow += status.label() + "\n"
                     }
 
-                    val waktuFlow = mulaiFlow.elapsedNow().inWholeMilliseconds
+                    val waktuFlow =
+                        mulaiFlow.elapsedNow().inWholeMilliseconds
 
+                    // PART 3 NOMOR 2: Filter dan Map
+                    val hasilFilterMap = pantauStatus()
+                        .map { it.label() }
+                        .filter { it.contains("Ditangani") }
+
+                    var keluaranFilterMap = ""
+
+                    hasilFilterMap.collect { status ->
+                        keluaranFilterMap += status + "\n"
+                    }
+
+                    // Menampilkan seluruh hasil
                     hasil = """
-    HASIL FLOW
+                        HASIL PARALEL
+                        $hasilProfile
+                        $hasilPosts
+                        Waktu: ${waktuParalel}ms
 
-    $keluaranFlow
+                        HASIL BERURUTAN
+                        $profile2
+                        $posts2
+                        Waktu: ${waktuBerurutan}ms
 
-    Waktu dua collect: ${waktuFlow}ms
-""".trimIndent()
+                        HASIL FLOW
+                        $keluaranFlow
+                        Waktu dua collect: ${waktuFlow}ms
+
+                        HASIL FILTER DAN MAP
+                        $keluaranFilterMap
+                    """.trimIndent()
                 }
             }) {
                 Text("Jalankan")
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+
             Text(hasil)
         }
     }
