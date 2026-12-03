@@ -9,6 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import kotlin.time.TimeSource
+import kotlinx.coroutines.flow.*
+import com.example.pam_tugasmandiri.model.StatusLaporan
+import com.example.pam_tugasmandiri.model.label
 
 suspend fun fetchUserProfile(userId: String): String {
     delay(1000)
@@ -27,6 +30,13 @@ suspend fun muatDetail(): String {
     }
 }
 
+fun pantauStatus(): Flow<StatusLaporan> = flow {
+    emit(StatusLaporan.Baru)
+    delay(500)
+    emit(StatusLaporan.Diproses("Petugas 1"))
+    delay(500)
+    emit(StatusLaporan.Selesai("Laporan selesai"))
+}
 @Composable
 fun App() {
     var hasil by remember { mutableStateOf("Tekan tombol untuk mulai") }
@@ -73,6 +83,30 @@ fun App() {
             $posts2
             Waktu: ${waktuBerurutan}ms
         """.trimIndent()
+                    val aliran = pantauStatus()
+                    var keluaranFlow = ""
+
+                    val mulaiFlow = TimeSource.Monotonic.markNow()
+
+                    keluaranFlow += "Collect pertama:\n"
+                    aliran.collect { status ->
+                        keluaranFlow += status.label() + "\n"
+                    }
+
+                    keluaranFlow += "\nCollect kedua:\n"
+                    aliran.collect { status ->
+                        keluaranFlow += status.label() + "\n"
+                    }
+
+                    val waktuFlow = mulaiFlow.elapsedNow().inWholeMilliseconds
+
+                    hasil = """
+    HASIL FLOW
+
+    $keluaranFlow
+
+    Waktu dua collect: ${waktuFlow}ms
+""".trimIndent()
                 }
             }) {
                 Text("Jalankan")
