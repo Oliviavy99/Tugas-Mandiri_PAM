@@ -45,6 +45,13 @@ fun pantauStatus(): Flow<StatusLaporan> = flow {
     emit(StatusLaporan.Selesai("Laporan selesai"))
 }
 
+// TUGAS NOMOR 2: Memanggil composable dari fungsi biasa
+// Fungsi ini harus diberi anotasi @Composable
+@Composable
+fun tesSapaan() {
+    SapaanPelapor(nama = "Olivia")
+}
+
 @Composable
 fun App() {
     var hasil by remember {
