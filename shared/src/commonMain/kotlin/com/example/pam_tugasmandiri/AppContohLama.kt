@@ -86,7 +86,7 @@ fun LayarContohTugasLama() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            FormLaporanScreen()
+            FormLaporanScreen(selesai = {})
 
             Spacer(modifier = Modifier.height(24.dp))
 

@@ -113,7 +113,7 @@ fun App() {
                     Button(onClick = { navController.popBackStack() }) {
                         Text("Kembali")
                     }
-                    FormLaporanScreen()
+                    FormLaporanScreen(selesai = { navController.popBackStack() })
                 }
             }
 
