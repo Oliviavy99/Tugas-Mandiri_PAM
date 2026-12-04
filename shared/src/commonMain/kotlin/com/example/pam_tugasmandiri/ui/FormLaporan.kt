@@ -1,52 +1,33 @@
 package com.example.pam_tugasmandiri.ui
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 
 @Composable
 fun FormLaporan() {
-    var judulBy by remember { mutableStateOf("") }
-    val judulState = remember { mutableStateOf("") }
-    val (judulDestructuring, setJudulDestructuring) = remember {
-        mutableStateOf("")
-    }
+    var judul by rememberSaveable { mutableStateOf("") }
+    var lokasi by rememberSaveable { mutableStateOf("") }
+    var deskripsi by rememberSaveable { mutableStateOf("") }
 
     Column {
-        TextField(
-            value = judulBy,
-            onValueChange = {
-                println(it)
-                judulBy = it
-            },
-            label = { Text("Judul (by)") },
-            modifier = Modifier.fillMaxWidth()
+        KolomTeks(
+            label = "Judul",
+            value = judul,
+            onValueChange = { judul = it }
         )
-        TextField(
-            value = judulState.value,
-            onValueChange = {
-                println(it)
-                judulState.value = it
-            },
-            label = { Text("Judul (.value)") },
-            modifier = Modifier.fillMaxWidth()
+        KolomTeks(
+            label = "Lokasi",
+            value = lokasi,
+            onValueChange = { lokasi = it }
         )
-        TextField(
-            value = judulDestructuring,
-            onValueChange = {
-                println(it)
-                setJudulDestructuring(it)
-            },
-            label = { Text("Judul (setJudul)") },
-            modifier = Modifier.fillMaxWidth()
+        KolomTeks(
+            label = "Deskripsi",
+            value = deskripsi,
+            onValueChange = { deskripsi = it }
         )
     }
 }
