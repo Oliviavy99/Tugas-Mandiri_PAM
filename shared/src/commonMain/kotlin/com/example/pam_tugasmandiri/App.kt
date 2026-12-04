@@ -26,7 +26,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-
+import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.toRoute
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 import com.example.pam_tugasmandiri.model.StatusLaporan
@@ -75,6 +76,16 @@ fun tesSapaan() {
     SapaanPelapor(nama = "Olivia")
 }
 
+fun pindahTab(nav: NavController, route: Any) {
+    nav.navigate(route) {
+        popUpTo(nav.graph.findStartDestination().id) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun App() {
     val navController = rememberNavController()
@@ -100,19 +111,19 @@ fun App() {
                     NavigationBar {
                         NavigationBarItem(
                             selected = backStackEntry?.destination?.route == RuteBeranda::class.qualifiedName,
-                            onClick = { navController.navigate(RuteBeranda) },
+                            onClick = { pindahTab(navController, RuteBeranda) },
                             icon = {},
                             label = { Text("Beranda") }
                         )
                         NavigationBarItem(
                             selected = backStackEntry?.destination?.route == RuteAsisten::class.qualifiedName,
-                            onClick = { navController.navigate(RuteAsisten) },
+                            onClick = { pindahTab(navController, RuteAsisten) },
                             icon = {},
                             label = { Text("Asisten") }
                         )
                         NavigationBarItem(
                             selected = backStackEntry?.destination?.route == RuteProfil::class.qualifiedName,
-                            onClick = { navController.navigate(RuteProfil) },
+                            onClick = { pindahTab(navController, RuteProfil) },
                             icon = {},
                             label = { Text("Profil") }
                         )
