@@ -20,3 +20,15 @@ Kedua request mengembalikan JSON, tetapi kode status dan isi body berbeda:
 | `GET /users/999` | 404 Not Found | `{}` |
 
 Hasil ini sesuai: ID 1 ditemukan, sedangkan ID 999 tidak memiliki resource user.
+
+## Poin 3 — rancangan REST untuk entitas `Laporan`
+
+Aplikasi kelompok saat ini memakai penyimpanan lokal (`PenyimpananLaporan`), belum menyediakan server REST. Tabel berikut adalah rancangan endpoint jika data laporan dilayani lewat API:
+
+| Method | Endpoint | Arti |
+|---|---|---|
+| GET | `/laporan` | Mengambil semua laporan |
+| GET | `/laporan/{id}` | Mengambil satu laporan berdasarkan ID; 404 jika tidak ada |
+| POST | `/laporan` | Membuat laporan baru dari body, misalnya `judul`, `lokasi`, `fotoUrl`; server menetapkan `id` dan status awal |
+| PUT | `/laporan/{id}` | Mengganti data laporan dengan ID tersebut, termasuk status yang diperbarui |
+| DELETE | `/laporan/{id}` | Menghapus laporan berdasarkan ID |
