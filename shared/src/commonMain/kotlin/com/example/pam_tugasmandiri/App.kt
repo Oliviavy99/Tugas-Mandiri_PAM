@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.time.TimeSource
 
 import com.example.pam_tugasmandiri.model.StatusLaporan
+import com.example.pam_tugasmandiri.model.Laporan
 import com.example.pam_tugasmandiri.model.label
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 import com.example.pam_tugasmandiri.ui.SapaanPelapor
@@ -24,20 +25,18 @@ import com.example.pam_tugasmandiri.ui.LayarDaftar
 import com.example.pam_tugasmandiri.ui.BarisLokasi
 import com.example.pam_tugasmandiri.ui.FotoLaporan
 import com.example.pam_tugasmandiri.ui.LabelStatus
+import com.example.pam_tugasmandiri.ui.KartuLaporan
 
-// Mengambil data profil pengguna
 suspend fun fetchUserProfile(userId: String): String {
     delay(1000)
     return "User: John Doe"
 }
 
-// Mengambil daftar postingan pengguna
 suspend fun fetchUserPosts(userId: String): List<String> {
     delay(1500)
     return listOf("Post 1", "Post 2", "Post 3")
 }
 
-// Memuat detail laporan
 suspend fun muatDetail(): String {
     return withContext(Dispatchers.IO) {
         delay(1000)
@@ -45,7 +44,6 @@ suspend fun muatDetail(): String {
     }
 }
 
-// Membuat Flow untuk memantau perubahan status
 fun pantauStatus(): Flow<StatusLaporan> = flow {
     emit(StatusLaporan.Baru)
     delay(500)
@@ -54,7 +52,6 @@ fun pantauStatus(): Flow<StatusLaporan> = flow {
     emit(StatusLaporan.Selesai("Laporan selesai"))
 }
 
-// Memanggil Composable dari fungsi biasa
 @Composable
 fun tesSapaan() {
     SapaanPelapor(nama = "Olivia")
@@ -76,27 +73,22 @@ fun App() {
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
             // Bagian 1: Composable
             SapaanPelapor(nama = "Olivia")
-
             Spacer(modifier = Modifier.height(16.dp))
 
             TombolAksi()
-
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Bagian 2 Nomor 1: Layout
+            // Bagian 2 Nomor 1
             LayarDaftar()
-
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Bagian 2 Nomor 2: Row dan Weight
+            // Bagian 2 Nomor 2
             BarisLokasi()
-
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Bagian 2 Nomor 3: Box
+            // Bagian 2 Nomor 3
             Text("Contoh Box")
 
             Box(
@@ -114,7 +106,7 @@ fun App() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Bagian 2 Nomor 4: Padding dan Background
+            // Bagian 2 Nomor 4
             Text(
                 text = "Contoh Padding",
                 modifier = Modifier
@@ -125,103 +117,133 @@ fun App() {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Bagian Coroutines dan Flow
-            Text("Coroutines Dasar")
+            // Bagian 3 Nomor 1: KartuLaporan
+            Text("Contoh Kartu Laporan")
 
+            val daftarContoh = listOf(
+                Laporan(
+                    id = 1,
+                    judul = "Jalan rusak",
+                    lokasi = "Bandar Lampung",
+                    fotoUrl = null
+                ),
+                Laporan(
+                    id = 2,
+                    judul = "Lampu jalan mati",
+                    lokasi = "Lampung Selatan",
+                    fotoUrl = null
+                ),
+                Laporan(
+                    id = 3,
+                    judul = "Saluran air tersumbat",
+                    lokasi = "Metro",
+                    fotoUrl = null
+                )
+            )
+
+            daftarContoh.forEach { laporan ->
+                KartuLaporan(
+                    laporan = laporan,
+                    modifier = Modifier.padding(vertical = 6.dp),
+                    onKlik = {
+                        hasil = "Kamu memilih: ${laporan.judul}"
+                    }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Coroutines dan Flow
+            Text("Coroutines Dasar")
             Spacer(modifier = Modifier.height(16.dp))
 
-            Button(onClick = {
-                scope.launch {
+            Button(
+                onClick = {
+                    scope.launch {
+                        val parallelTime = TimeSource.Monotonic.markNow()
 
-                    // Menjalankan proses secara paralel
-                    val parallelTime = TimeSource.Monotonic.markNow()
+                        val profile = async {
+                            fetchUserProfile("1")
+                        }
 
-                    val profile = async {
-                        fetchUserProfile("1")
+                        val posts = async {
+                            fetchUserPosts("1")
+                        }
+
+                        val hasilProfile = profile.await()
+                        val hasilPosts = posts.await()
+
+                        val waktuParalel =
+                            parallelTime.elapsedNow().inWholeMilliseconds
+
+                        val sequentialTime = TimeSource.Monotonic.markNow()
+
+                        val profile2 = fetchUserProfile("1")
+                        val posts2 = fetchUserPosts("1")
+
+                        val waktuBerurutan =
+                            sequentialTime.elapsedNow().inWholeMilliseconds
+
+                        val aliran = pantauStatus()
+                        var keluaranFlow = ""
+
+                        val mulaiFlow = TimeSource.Monotonic.markNow()
+
+                        keluaranFlow += "Collect pertama:\n"
+
+                        aliran.collect { status ->
+                            keluaranFlow += status.label() + "\n"
+                        }
+
+                        keluaranFlow += "\nCollect kedua:\n"
+
+                        aliran.collect { status ->
+                            keluaranFlow += status.label() + "\n"
+                        }
+
+                        val waktuFlow =
+                            mulaiFlow.elapsedNow().inWholeMilliseconds
+
+                        val hasilFilterMap = pantauStatus()
+                            .map { it.label() }
+                            .filter { it.contains("Ditangani") }
+
+                        var keluaranFilterMap = ""
+
+                        hasilFilterMap.collect { status ->
+                            keluaranFilterMap += status + "\n"
+                        }
+
+                        var keluaranPantau = ""
+
+                        SumberLaporanPalsu.pantau().collect { laporan ->
+                            keluaranPantau += laporan.status.label() + "\n"
+                        }
+
+                        hasil = """
+                            HASIL PARALEL
+                            $hasilProfile
+                            $hasilPosts
+                            Waktu: ${waktuParalel}ms
+
+                            HASIL BERURUTAN
+                            $profile2
+                            $posts2
+                            Waktu: ${waktuBerurutan}ms
+
+                            HASIL FLOW
+                            $keluaranFlow
+                            Waktu dua collect: ${waktuFlow}ms
+
+                            HASIL FILTER DAN MAP
+                            $keluaranFilterMap
+
+                            HASIL PANTAU LAPORAN
+                            $keluaranPantau
+                        """.trimIndent()
                     }
-
-                    val posts = async {
-                        fetchUserPosts("1")
-                    }
-
-                    val hasilProfile = profile.await()
-                    val hasilPosts = posts.await()
-
-                    val waktuParalel =
-                        parallelTime.elapsedNow().inWholeMilliseconds
-
-                    // Menjalankan proses secara berurutan
-                    val sequentialTime = TimeSource.Monotonic.markNow()
-
-                    val profile2 = fetchUserProfile("1")
-                    val posts2 = fetchUserPosts("1")
-
-                    val waktuBerurutan =
-                        sequentialTime.elapsedNow().inWholeMilliseconds
-
-                    // Menggunakan Flow
-                    val aliran = pantauStatus()
-                    var keluaranFlow = ""
-
-                    val mulaiFlow = TimeSource.Monotonic.markNow()
-
-                    keluaranFlow += "Collect pertama:\n"
-
-                    aliran.collect { status ->
-                        keluaranFlow += status.label() + "\n"
-                    }
-
-                    keluaranFlow += "\nCollect kedua:\n"
-
-                    aliran.collect { status ->
-                        keluaranFlow += status.label() + "\n"
-                    }
-
-                    val waktuFlow =
-                        mulaiFlow.elapsedNow().inWholeMilliseconds
-
-                    // Menggunakan map dan filter
-                    val hasilFilterMap = pantauStatus()
-                        .map { it.label() }
-                        .filter { it.contains("Ditangani") }
-
-                    var keluaranFilterMap = ""
-
-                    hasilFilterMap.collect { status ->
-                        keluaranFilterMap += status + "\n"
-                    }
-
-                    // Memantau laporan palsu
-                    var keluaranPantau = ""
-
-                    SumberLaporanPalsu.pantau().collect { laporan ->
-                        keluaranPantau += laporan.status.label() + "\n"
-                    }
-
-                    // Menampilkan seluruh hasil
-                    hasil = """
-                        HASIL PARALEL
-                        $hasilProfile
-                        $hasilPosts
-                        Waktu: ${waktuParalel}ms
-
-                        HASIL BERURUTAN
-                        $profile2
-                        $posts2
-                        Waktu: ${waktuBerurutan}ms
-
-                        HASIL FLOW
-                        $keluaranFlow
-                        Waktu dua collect: ${waktuFlow}ms
-
-                        HASIL FILTER DAN MAP
-                        $keluaranFilterMap
-
-                        HASIL PANTAU LAPORAN
-                        $keluaranPantau
-                    """.trimIndent()
                 }
-            }) {
+            ) {
                 Text("Jalankan")
             }
 
