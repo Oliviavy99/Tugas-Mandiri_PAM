@@ -25,7 +25,11 @@ class DaftarLaporanViewModel(
             _uiState.value = DaftarLaporanUiState.Memuat
             try {
                 val laporan = sumber.semua()
-                _uiState.value = DaftarLaporanUiState.Berhasil(laporan)
+                _uiState.value = if (laporan.isEmpty()) {
+                    DaftarLaporanUiState.Kosong
+                } else {
+                    DaftarLaporanUiState.Berhasil(laporan)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

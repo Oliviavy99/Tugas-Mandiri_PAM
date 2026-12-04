@@ -80,6 +80,7 @@ fun LayarDaftar(
                 }
             }
 
+            DaftarLaporanUiState.Kosong -> Text("Belum ada laporan.")
         }
 
         Button(
