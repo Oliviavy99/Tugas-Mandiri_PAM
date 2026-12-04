@@ -25,4 +25,12 @@ object PenyimpananLaporan {
             )
         }
     }
+
+    fun ubahStatus(id: Int, status: StatusLaporan) {
+        _daftar.update { daftar ->
+            daftar.map { laporan ->
+                if (laporan.id == id) laporan.copy(status = status) else laporan
+            }
+        }
+    }
 }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.model.label
 
 @Composable
@@ -40,6 +41,11 @@ fun LayarDetail(
                 Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
                 Text("Lokasi: ${laporan.lokasi.ifBlank { "Belum diisi" }}")
                 Text("Status: ${laporan.status.label()}")
+                if (laporan.status !is StatusLaporan.Selesai) {
+                    Button(onClick = viewModel::tandaiSelesai) {
+                        Text("Tandai selesai")
+                    }
+                }
             }
         }
         Button(onClick = onKembali) {
