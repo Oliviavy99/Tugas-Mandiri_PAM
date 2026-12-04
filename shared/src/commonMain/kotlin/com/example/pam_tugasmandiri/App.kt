@@ -1,3 +1,4 @@
+
 package com.example.pam_tugasmandiri
 
 import androidx.compose.foundation.layout.*
@@ -19,6 +20,8 @@ import com.example.pam_tugasmandiri.ui.SapaanPelapor
 import com.example.pam_tugasmandiri.ui.TombolAksi
 import com.example.pam_tugasmandiri.ui.LayarDaftar
 import com.example.pam_tugasmandiri.ui.BarisLokasi
+import com.example.pam_tugasmandiri.ui.FotoLaporan
+import com.example.pam_tugasmandiri.ui.LabelStatus
 
 // Mengambil data profil pengguna
 suspend fun fetchUserProfile(userId: String): String {
@@ -81,12 +84,33 @@ fun App() {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Bagian 2: Layout
+            // Bagian 2 Nomor 1: Layout
             LayarDaftar()
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Bagian 2 Nomor 2: Row dan Weight
             BarisLokasi()
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Bagian 2 Nomor 3: Box
+            Text("Contoh Box")
+
+            Box(
+                modifier = Modifier
+                    .width(280.dp)
+                    .height(160.dp)
+            ) {
+                // Label ditulis terlebih dahulu
+                LabelStatus(
+                    status = "Baru",
+                    modifier = Modifier.align(Alignment.TopEnd)
+                )
+
+                // Foto ditulis terakhir
+                FotoLaporan()
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 
