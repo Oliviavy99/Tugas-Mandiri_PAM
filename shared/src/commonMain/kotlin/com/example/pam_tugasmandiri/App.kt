@@ -10,7 +10,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,8 +23,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+
 import androidx.navigation.toRoute
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 import com.example.pam_tugasmandiri.model.StatusLaporan
@@ -73,6 +78,7 @@ fun tesSapaan() {
 @Composable
 fun App() {
     val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
     var tampilkanContohLama by remember { mutableStateOf(false) }
 
     MaterialTheme {
@@ -89,65 +95,91 @@ fun App() {
                 }
             }
         } else {
-            NavHost(
-            navController = navController,
-            startDestination = RuteBeranda
-        ) {
-            composable<RuteBeranda> {
-                LayarDaftar(
-                    onBukaDetail = { id -> navController.navigate(RuteDetail(id)) },
-                    onBukaForm = { navController.navigate(RuteForm) },
-                    onBukaAsisten = { navController.navigate(RuteAsisten) },
-                    onBukaProfil = { navController.navigate(RuteProfil) }
-                )
-            }
-
-            composable<RuteForm> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Button(onClick = { navController.popBackStack() }) {
-                        Text("Kembali")
-                    }
-                    FormLaporanScreen(selesai = { navController.popBackStack() })
-                }
-            }
-
-            composable<RuteDetail> { entry ->
-                val route = entry.toRoute<RuteDetail>()
-                LayarDetail(
-                    id = route.id,
-                    onKembali = { navController.popBackStack() }
-                )
-            }
-
-            composable<RuteAsisten> {
-                LayarRuteSederhana(
-                    judul = "Asisten",
-                    onKembali = { navController.popBackStack() }
-                )
-            }
-
-            composable<RuteProfil> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text("Profil", style = MaterialTheme.typography.titleLarge)
-                    Button(onClick = { navController.popBackStack() }) {
-                        Text("Kembali")
-                    }
-                    OutlinedButton(onClick = { tampilkanContohLama = true }) {
-                        Text("Buka contoh tugas sebelumnya")
+            Scaffold(
+                bottomBar = {
+                    NavigationBar {
+                        NavigationBarItem(
+                            selected = backStackEntry?.destination?.route == RuteBeranda::class.qualifiedName,
+                            onClick = { navController.navigate(RuteBeranda) },
+                            icon = {},
+                            label = { Text("Beranda") }
+                        )
+                        NavigationBarItem(
+                            selected = backStackEntry?.destination?.route == RuteAsisten::class.qualifiedName,
+                            onClick = { navController.navigate(RuteAsisten) },
+                            icon = {},
+                            label = { Text("Asisten") }
+                        )
+                        NavigationBarItem(
+                            selected = backStackEntry?.destination?.route == RuteProfil::class.qualifiedName,
+                            onClick = { navController.navigate(RuteProfil) },
+                            icon = {},
+                            label = { Text("Profil") }
+                        )
                     }
                 }
-            }
+            ) { innerPadding ->
+                NavHost(
+                    navController = navController,
+                    startDestination = RuteBeranda,
+                    modifier = Modifier.padding(innerPadding)
+                ) {
+                    composable<RuteBeranda> {
+                        LayarDaftar(
+                            onBukaDetail = { id -> navController.navigate(RuteDetail(id)) },
+                            onBukaForm = { navController.navigate(RuteForm) },
+                            onBukaAsisten = { navController.navigate(RuteAsisten) },
+                            onBukaProfil = { navController.navigate(RuteProfil) }
+                        )
+                    }
+
+                    composable<RuteForm> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Button(onClick = { navController.popBackStack() }) {
+                                Text("Kembali")
+                            }
+                            FormLaporanScreen(selesai = { navController.popBackStack() })
+                        }
+                    }
+
+                    composable<RuteDetail> { entry ->
+                        val route = entry.toRoute<RuteDetail>()
+                        LayarDetail(
+                            id = route.id,
+                            onKembali = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable<RuteAsisten> {
+                        LayarRuteSederhana(
+                            judul = "Asisten",
+                            onKembali = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable<RuteProfil> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text("Profil", style = MaterialTheme.typography.titleLarge)
+                            Button(onClick = { navController.popBackStack() }) {
+                                Text("Kembali")
+                            }
+                            OutlinedButton(onClick = { tampilkanContohLama = true }) {
+                                Text("Buka contoh tugas sebelumnya")
+                            }
+                        }
+                    }
+                }
             }
         }
     }
