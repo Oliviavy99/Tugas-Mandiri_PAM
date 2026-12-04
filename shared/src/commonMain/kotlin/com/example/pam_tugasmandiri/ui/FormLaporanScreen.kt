@@ -3,6 +3,7 @@ package com.example.pam_tugasmandiri.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +24,13 @@ fun FormLaporanScreen(
             value = state.judul,
             onValueChange = viewModel::ubahJudul
         )
+        state.pesanGalatJudul?.let { pesan ->
+            Text(
+                text = pesan,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
         KolomTeks(
             label = "Lokasi",
             value = state.lokasi,
