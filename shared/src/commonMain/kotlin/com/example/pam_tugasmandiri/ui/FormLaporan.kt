@@ -5,32 +5,47 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
 @Composable
 fun FormLaporan() {
-    var judul by rememberSaveable { mutableStateOf("") }
-    var lokasi by rememberSaveable { mutableStateOf("") }
+    var judulBy by remember { mutableStateOf("") }
+    val judulState = remember { mutableStateOf("") }
+    val (judulDestructuring, setJudulDestructuring) = remember {
+        mutableStateOf("")
+    }
 
     Column {
         TextField(
-            value = judul,
+            value = judulBy,
             onValueChange = {
                 println(it)
-                judul = it
+                judulBy = it
             },
-            label = { Text("Judul") },
+            label = { Text("Judul (by)") },
             modifier = Modifier.fillMaxWidth()
         )
-        Text("${judul.length} dari 40 karakter")
         TextField(
-            value = lokasi,
-            onValueChange = { lokasi = it },
-            label = { Text("Lokasi") },
+            value = judulState.value,
+            onValueChange = {
+                println(it)
+                judulState.value = it
+            },
+            label = { Text("Judul (.value)") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        TextField(
+            value = judulDestructuring,
+            onValueChange = {
+                println(it)
+                setJudulDestructuring(it)
+            },
+            label = { Text("Judul (setJudul)") },
             modifier = Modifier.fillMaxWidth()
         )
     }
