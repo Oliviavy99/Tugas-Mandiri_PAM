@@ -30,6 +30,7 @@ import com.example.pam_tugasmandiri.ui.BarisLokasi
 import com.example.pam_tugasmandiri.ui.FotoLaporan
 import com.example.pam_tugasmandiri.ui.LabelStatus
 import com.example.pam_tugasmandiri.ui.KartuLaporan
+import com.example.pam_tugasmandiri.ui.FormLaporan
 
 
 // Fungsi untuk mengambil profil pengguna
@@ -123,6 +124,10 @@ fun App() {
             Spacer(modifier = Modifier.height(16.dp))
 
             TombolAksi()
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            FormLaporan()
 
             Spacer(modifier = Modifier.height(24.dp))
 
