@@ -73,6 +73,7 @@ fun App() {
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
             // Bagian 1: Composable
             SapaanPelapor(nama = "Olivia")
             Spacer(modifier = Modifier.height(16.dp))
@@ -117,7 +118,7 @@ fun App() {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Bagian 3 Nomor 1: KartuLaporan
+            // Bagian 3 Nomor 1 dan 2
             Text("Contoh Kartu Laporan")
 
             val daftarContoh = listOf(
@@ -125,23 +126,57 @@ fun App() {
                     id = 1,
                     judul = "Jalan rusak",
                     lokasi = "Bandar Lampung",
-                    fotoUrl = null
+                    fotoUrl = null,
+                    status = StatusLaporan.Baru
                 ),
                 Laporan(
                     id = 2,
                     judul = "Lampu jalan mati",
                     lokasi = "Lampung Selatan",
-                    fotoUrl = null
+                    fotoUrl = null,
+                    status = StatusLaporan.Selesai("Sudah diperbaiki")
                 ),
                 Laporan(
                     id = 3,
                     judul = "Saluran air tersumbat",
                     lokasi = "Metro",
-                    fotoUrl = null
+                    fotoUrl = null,
+                    status = StatusLaporan.Diproses("Petugas 1")
+                ),
+                Laporan(
+                    id = 4,
+                    judul = "Sampah menumpuk",
+                    lokasi = "Bandar Lampung",
+                    fotoUrl = null,
+                    status = StatusLaporan.Baru
                 )
             )
 
+            // Nomor 1: Menampilkan semua laporan
             daftarContoh.forEach { laporan ->
+                KartuLaporan(
+                    laporan = laporan,
+                    modifier = Modifier.padding(vertical = 6.dp),
+                    onKlik = {
+                        hasil = "Kamu memilih: ${laporan.judul}"
+                    }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Nomor 2: Filter laporan yang belum selesai
+            Text("Laporan Belum Selesai")
+
+            val laporanBelumSelesai = daftarContoh
+                .filter {
+                    it.status !is StatusLaporan.Selesai
+                }
+                .sortedByDescending {
+                    it.id
+                }
+
+            laporanBelumSelesai.forEach { laporan ->
                 KartuLaporan(
                     laporan = laporan,
                     modifier = Modifier.padding(vertical = 6.dp),
