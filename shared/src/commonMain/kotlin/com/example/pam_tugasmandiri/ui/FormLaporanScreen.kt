@@ -21,7 +21,7 @@ fun FormLaporanScreen(
     val state by viewModel.uiState.collectAsState()
 
     LaunchedEffect(state.pesan) {
-        if (state.pesan != null) selesai()
+        if (state.pesan == "Laporan terkirim") selesai()
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
