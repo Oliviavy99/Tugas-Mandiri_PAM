@@ -7,12 +7,14 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
 @Composable
 fun FormLaporan() {
-    var judul by mutableStateOf("")
+    var judul by rememberSaveable { mutableStateOf("") }
+    var lokasi by rememberSaveable { mutableStateOf("") }
 
     Column {
         TextField(
@@ -25,5 +27,11 @@ fun FormLaporan() {
             modifier = Modifier.fillMaxWidth()
         )
         Text("${judul.length} dari 40 karakter")
+        TextField(
+            value = lokasi,
+            onValueChange = { lokasi = it },
+            label = { Text("Lokasi") },
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
