@@ -9,3 +9,14 @@ Sesi Chrome tidak menyediakan endpoint DevTools remote-debugging, jadi tab Netwo
 | example.com | GET | `/` | 200 |
 | httpbin.org | GET | `/status/301` | 301 |
 | jsonplaceholder.typicode.com | GET | `/users/1` | 200 |
+
+## Poin 2 — `curl -i` untuk user yang ada dan tidak ada
+
+Kedua request mengembalikan JSON, tetapi kode status dan isi body berbeda:
+
+| Request | Status | Body |
+|---|---:|---|
+| `GET /users/1` | 200 OK | Objek user, termasuk `id: 1` dan `name: "Leanne Graham"` |
+| `GET /users/999` | 404 Not Found | `{}` |
+
+Hasil ini sesuai: ID 1 ditemukan, sedangkan ID 999 tidak memiliki resource user.
