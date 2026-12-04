@@ -15,7 +15,7 @@ import kotlinx.serialization.json.Json
 fun buatClient(): HttpClient = HttpClient {
     expectSuccess = true
     install(ContentNegotiation) {
-        json(Json {})
+        json(Json { ignoreUnknownKeys = false })
     }
     install(HttpTimeout) {
         requestTimeoutMillis = 15_000

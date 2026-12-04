@@ -1,10 +1,14 @@
 package com.example.pam_tugasmandiri.network
 
 import com.example.pam_tugasmandiri.model.StatusLaporan
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 
 class LaporanDtoTest {
@@ -55,4 +59,23 @@ class LaporanDtoTest {
         assertEquals(StatusLaporan.Baru, dto(status = "status-baru").keLaporan().status)
         assertEquals(StatusLaporan.Baru, dto(status = null).keLaporan().status)
     }
+
+    @Test
+    fun modeStrictMenolakPropertiYangTidakAdaDiDtoEksperimen() {
+        val error = assertFailsWith<SerializationException> {
+            jsonStrict.decodeFromString<PostRingkasEksperimen>(contohPost)
+        }
+
+        val pesan = error.message.orEmpty()
+        println("Pesan error strict JSON: $pesan")
+        assertTrue(pesan.contains("userId"))
+        assertTrue(pesan.contains("ignoreUnknownKeys = true"))
+    }
 }
+
+@Serializable
+private data class PostRingkasEksperimen(
+    val id: Int,
+    val title: String,
+    val body: String
+)
