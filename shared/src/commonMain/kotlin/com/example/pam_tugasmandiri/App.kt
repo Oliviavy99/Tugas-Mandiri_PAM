@@ -1,15 +1,22 @@
 package com.example.pam_tugasmandiri
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
@@ -66,9 +73,23 @@ fun tesSapaan() {
 @Composable
 fun App() {
     val navController = rememberNavController()
+    var tampilkanContohLama by remember { mutableStateOf(false) }
 
     MaterialTheme {
-        NavHost(
+        if (tampilkanContohLama) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Button(
+                    onClick = { tampilkanContohLama = false },
+                    modifier = Modifier.padding(16.dp)
+                ) {
+                    Text("Kembali ke navigasi")
+                }
+                Box(modifier = Modifier.weight(1f)) {
+                    LayarContohTugasLama()
+                }
+            }
+        } else {
+            NavHost(
             navController = navController,
             startDestination = RuteBeranda
         ) {
@@ -112,10 +133,21 @@ fun App() {
             }
 
             composable<RuteProfil> {
-                LayarRuteSederhana(
-                    judul = "Profil",
-                    onKembali = { navController.popBackStack() }
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text("Profil", style = MaterialTheme.typography.titleLarge)
+                    Button(onClick = { navController.popBackStack() }) {
+                        Text("Kembali")
+                    }
+                    OutlinedButton(onClick = { tampilkanContohLama = true }) {
+                        Text("Buka contoh tugas sebelumnya")
+                    }
+                }
+            }
             }
         }
     }
