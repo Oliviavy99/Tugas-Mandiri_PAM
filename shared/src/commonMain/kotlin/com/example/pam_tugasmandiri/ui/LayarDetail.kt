@@ -34,12 +34,19 @@ fun LayarDetail(
         when (val detail = state) {
             DetailUiState.Memuat -> Text("Memuat...")
             DetailUiState.TidakDitemukan -> {
-                Text("Belum ada laporan dengan ID $id di penyimpanan.")
+                Text("Belum ada laporan dengan ID $id.")
+            }
+            is DetailUiState.Gagal -> {
+                Text(
+                    text = "Gagal memuat laporan: ${detail.pesan}",
+                    color = MaterialTheme.colorScheme.error
+                )
             }
             is DetailUiState.Ada -> {
                 val laporan = detail.laporan
                 Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
-                Text("Lokasi: ${laporan.lokasi.ifBlank { "Belum diisi" }}")
+                Text("Lokasi: ${laporan.lokasi.ifBlank { "Belum tersedia dari API" }}")
+                if (laporan.deskripsi.isNotBlank()) Text(laporan.deskripsi)
                 Text("Status: ${laporan.status.label()}")
                 if (laporan.status !is StatusLaporan.Selesai) {
                     Button(onClick = viewModel::tandaiSelesai) {

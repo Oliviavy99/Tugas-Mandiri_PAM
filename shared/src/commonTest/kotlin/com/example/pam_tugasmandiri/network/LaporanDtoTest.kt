@@ -1,6 +1,6 @@
 package com.example.pam_tugasmandiri.network
 
-
+import com.example.pam_tugasmandiri.model.StatusLaporan
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
@@ -11,6 +11,22 @@ class LaporanDtoTest {
     private val contohPost = """{"userId":1,"id":7,"title":"AC mati","body":"Ruang kelas panas"}"""
     private val jsonStrict = Json { ignoreUnknownKeys = false }
 
+    private fun dto(
+        status: String?,
+        petugas: String? = null,
+        catatan: String? = null,
+        alasan: String? = null
+    ) = LaporanDto(
+        userId = 1,
+        id = 7,
+        title = "AC mati",
+        body = "Ruang kelas panas",
+        status = status,
+        petugas = petugas,
+        catatan = catatan,
+        alasan = alasan
+    )
+
     @Test
     fun dtoSesuaiJsonPlaceholderDanDapatDipetakanKeLaporan() {
         val dto = jsonStrict.decodeFromString<LaporanDto>(contohPost)
@@ -20,5 +36,23 @@ class LaporanDtoTest {
         assertEquals("AC mati", laporan.judul)
         assertEquals("Ruang kelas panas", laporan.deskripsi)
         assertEquals("", laporan.lokasi)
+    }
+
+    @Test
+    fun statusDariDtoDipetakanDenganFallbackAman() {
+        assertEquals(
+            StatusLaporan.Diproses("Rina"),
+            dto(status = "Diproses", petugas = "Rina").keLaporan().status
+        )
+        assertEquals(
+            StatusLaporan.Selesai("Sudah diperbaiki"),
+            dto(status = "Selesai", catatan = "Sudah diperbaiki").keLaporan().status
+        )
+        assertEquals(
+            StatusLaporan.Ditolak("Duplikat"),
+            dto(status = "Ditolak", alasan = "Duplikat").keLaporan().status
+        )
+        assertEquals(StatusLaporan.Baru, dto(status = "status-baru").keLaporan().status)
+        assertEquals(StatusLaporan.Baru, dto(status = null).keLaporan().status)
     }
 }

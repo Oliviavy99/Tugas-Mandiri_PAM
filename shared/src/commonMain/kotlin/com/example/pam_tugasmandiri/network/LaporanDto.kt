@@ -9,7 +9,11 @@ data class LaporanDto(
     val userId: Int,
     val id: Int,
     val title: String,
-    val body: String
+    val body: String,
+    val status: String? = null,
+    val petugas: String? = null,
+    val catatan: String? = null,
+    val alasan: String? = null
 )
 
 @Serializable
@@ -24,7 +28,12 @@ fun LaporanDto.keLaporan(): Laporan = Laporan(
     judul = title,
     lokasi = "",
     fotoUrl = null,
-    status = StatusLaporan.Baru,
+    status = when (status?.lowercase()) {
+        "diproses" -> StatusLaporan.Diproses(petugas.orEmpty())
+        "selesai" -> StatusLaporan.Selesai(catatan.orEmpty())
+        "ditolak" -> StatusLaporan.Ditolak(alasan.orEmpty())
+        else -> StatusLaporan.Baru
+    },
     deskripsi = body
 )
 

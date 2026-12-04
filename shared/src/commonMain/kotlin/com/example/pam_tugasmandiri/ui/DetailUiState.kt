@@ -6,4 +6,5 @@ sealed class DetailUiState {
     data object Memuat : DetailUiState()
     data class Ada(val laporan: Laporan) : DetailUiState()
     data object TidakDitemukan : DetailUiState()
+    data class Gagal(val pesan: String) : DetailUiState()
 }

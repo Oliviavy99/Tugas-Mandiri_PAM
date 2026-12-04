@@ -35,7 +35,10 @@ fun KartuLaporan(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(text = "ID: ${laporan.id}")
-            Text(text = "Lokasi: ${laporan.lokasi}")
+            Text(text = "Lokasi: ${laporan.lokasi.ifBlank { "Belum tersedia dari API" }}")
+            if (laporan.deskripsi.isNotBlank()) {
+                Text(text = laporan.deskripsi)
+            }
             Text(text = "Status: ${laporan.status.label()}")
 
             Spacer(modifier = Modifier.height(8.dp))
