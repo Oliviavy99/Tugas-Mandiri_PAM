@@ -12,13 +12,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.pam_tugasmandiri.model.PenyimpananLaporan
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pam_tugasmandiri.model.label
 
 @Composable
-fun LayarDetail(id: Int, onKembali: () -> Unit) {
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
-    val laporan = daftar.firstOrNull { it.id == id }
+fun LayarDetail(
+    id: Int,
+    onKembali: () -> Unit,
+    viewModel: DetailViewModel = viewModel { DetailViewModel(id) }
+) {
+    val state by viewModel.uiState.collectAsState()
 
     Column(
         modifier = Modifier
@@ -27,12 +30,17 @@ fun LayarDetail(id: Int, onKembali: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Detail laporan $id", style = MaterialTheme.typography.titleLarge)
-        if (laporan == null) {
-            Text("Belum ada laporan dengan ID $id di penyimpanan.")
-        } else {
-            Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
-            Text("Lokasi: ${laporan.lokasi.ifBlank { "Belum diisi" }}")
-            Text("Status: ${laporan.status.label()}")
+        when (val detail = state) {
+            DetailUiState.Memuat -> Text("Memuat...")
+            DetailUiState.TidakDitemukan -> {
+                Text("Belum ada laporan dengan ID $id di penyimpanan.")
+            }
+            is DetailUiState.Ada -> {
+                val laporan = detail.laporan
+                Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
+                Text("Lokasi: ${laporan.lokasi.ifBlank { "Belum diisi" }}")
+                Text("Status: ${laporan.status.label()}")
+            }
         }
         Button(onClick = onKembali) {
             Text("Kembali")
