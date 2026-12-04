@@ -1,0 +1,17 @@
+CREATE TABLE DrafLaporan (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    judul TEXT NOT NULL DEFAULT '',
+    lokasi TEXT NOT NULL DEFAULT '',
+    deskripsi TEXT NOT NULL DEFAULT '',
+    fotoPath TEXT
+);
+
+ambil:
+SELECT * FROM DrafLaporan WHERE id = 1;
+
+simpan:
+INSERT OR REPLACE INTO DrafLaporan(id, judul, lokasi, deskripsi, fotoPath)
+VALUES (1, ?, ?, ?, ?);
+
+hapus:
+DELETE FROM DrafLaporan WHERE id = 1;

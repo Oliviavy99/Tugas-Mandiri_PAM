@@ -1,0 +1,21 @@
+CREATE TABLE Laporan (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    deskripsi TEXT NOT NULL DEFAULT '',
+    fotoPath TEXT,
+    status TEXT NOT NULL DEFAULT 'Baru'
+);
+
+semua:
+SELECT * FROM Laporan ORDER BY id DESC;
+
+berdasarkanId:
+SELECT * FROM Laporan WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO Laporan(id, judul, lokasi, deskripsi, fotoPath, status)
+VALUES (?, ?, ?, ?, ?, ?);
+
+hapus:
+DELETE FROM Laporan WHERE id = ?;
