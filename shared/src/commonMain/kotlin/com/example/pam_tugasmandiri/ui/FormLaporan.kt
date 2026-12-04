@@ -1,6 +1,8 @@
 package com.example.pam_tugasmandiri.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,5 +31,15 @@ fun FormLaporan() {
             value = deskripsi,
             onValueChange = { deskripsi = it }
         )
+        Text("Pratinjau: $judul di $lokasi")
+        Button(
+            onClick = {
+                judul = ""
+                lokasi = ""
+                deskripsi = ""
+            }
+        ) {
+            Text("Kosongkan")
+        }
     }
 }
