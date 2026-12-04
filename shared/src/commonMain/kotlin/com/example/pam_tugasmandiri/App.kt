@@ -4,10 +4,12 @@ package com.example.pam_tugasmandiri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.background
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -102,15 +104,24 @@ fun App() {
                     .width(280.dp)
                     .height(160.dp)
             ) {
-                // Label ditulis terlebih dahulu
                 LabelStatus(
                     status = "Baru",
                     modifier = Modifier.align(Alignment.TopEnd)
                 )
 
-                // Foto ditulis terakhir
                 FotoLaporan()
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Bagian 2 Nomor 4: Padding dan Background
+            Text(
+                text = "Contoh Padding",
+                modifier = Modifier
+                    .padding(16.dp)
+                    .background(Color.Yellow)
+                    .padding(8.dp)
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
 
