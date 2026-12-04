@@ -10,9 +10,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.time.TimeSource
+
 import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.model.label
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
+import com.example.pam_tugasmandiri.ui.SapaanPelapor
 
 // Mengambil data profil pengguna
 suspend fun fetchUserProfile(userId: String): String {
@@ -59,6 +61,11 @@ fun App() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+            // Tugas Pertemuan 3: SapaanPelapor
+            SapaanPelapor(nama = "Olivia")
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             Text("Coroutines Dasar")
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -159,7 +166,7 @@ fun App() {
 
                         HASIL FILTER DAN MAP
                         $keluaranFilterMap
-                        
+
                         HASIL PANTAU LAPORAN
                         $keluaranPantau
                     """.trimIndent()
