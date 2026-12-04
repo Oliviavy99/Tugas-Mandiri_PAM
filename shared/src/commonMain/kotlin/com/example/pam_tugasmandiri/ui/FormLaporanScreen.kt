@@ -1,0 +1,57 @@
+package com.example.pam_tugasmandiri.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+@Composable
+fun FormLaporanScreen(
+    viewModel: FormLaporanViewModel = viewModel()
+) {
+    val state by viewModel.uiState.collectAsState()
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        KolomTeks(
+            label = "Judul",
+            value = state.judul,
+            onValueChange = viewModel::ubahJudul
+        )
+        KolomTeks(
+            label = "Lokasi",
+            value = state.lokasi,
+            onValueChange = viewModel::ubahLokasi
+        )
+        KolomTeks(
+            label = "Deskripsi",
+            value = state.deskripsi,
+            onValueChange = viewModel::ubahDeskripsi
+        )
+
+        Text("Pratinjau: ${state.judul} di ${state.lokasi}")
+
+        Button(
+            onClick = viewModel::kirim,
+            enabled = state.bisaKirim
+        ) {
+            Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
+        }
+
+        state.pesan?.let { pesan ->
+            Text(pesan)
+        }
+
+        OutlinedButton(
+            onClick = viewModel::kosongkan,
+            enabled = !state.sedangMengirim
+        ) {
+            Text("Kosongkan")
+        }
+    }
+}
