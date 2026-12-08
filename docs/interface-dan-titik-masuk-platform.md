@@ -12,3 +12,23 @@ Fungsi memilih entri dengan nilai `(lat - posisi.lat)^2 + (lon - posisi.lon)^2` 
 | GKU 3 | `(1.0, 2.0)` | `0.2` |
 
 Hasil yang diprediksi adalah `GKU 3`, karena nilai jarak kuadratnya paling kecil.
+
+## Nomor 2 — `PemberitahuPalsu`
+
+Interface dan fake ditempatkan di `commonMain`, sehingga tidak bergantung pada Android atau iOS:
+
+```kotlin
+interface Pemberitahu {
+    fun tampilkan(judul: String, isi: String)
+}
+
+class PemberitahuPalsu : Pemberitahu {
+    val pesan = mutableListOf<String>()
+
+    override fun tampilkan(judul: String, isi: String) {
+        pesan += "$judul: $isi"
+    }
+}
+```
+
+Tes common memastikan setiap pesan direkam dalam urutan pemanggilan.
