@@ -35,3 +35,13 @@ Cannot locate tasks that match ':composeApp:run' as project 'composeApp' not fou
 ```
 
 Proyek ini memiliki modul `shared` dan `androidApp`, tetapi tidak memiliki modul `composeApp` maupun source set `desktopMain`. Karena itu tidak ada `actual fun vibrate()` desktop yang bisa dihapus atau dikembalikan di sini. Error missing-`actual` dari video hanya dapat direproduksi pada proyek yang memiliki target desktop; tidak ada kode desktop yang ditambahkan atau diubah.
+
+## Nomor 3 — Contoh tabel fitur platform
+
+Sebagai contoh fitur untuk tema kelompok, dipilih **getar/haptic**. Tabel ini menunjukkan pendekatan per platform; kolom desktop mengikuti contoh materi dan bukan target yang tersedia di proyek ini.
+
+| Kebutuhan | Android | iOS | Desktop |
+|---|---|---|---|
+| Getar/haptic | `VibratorManager` (API 31+) atau `Vibrator` untuk versi lama, dengan `VibrationEffect`; deklarasikan izin `VIBRATE` | `UIImpactFeedbackGenerator` dari UIKit, misalnya gaya medium | Tidak tersedia; tampilkan `Desktop tidak mendukung getar` ke log |
+
+Implementasinya dapat diekspos dari `commonMain` lewat `expect fun vibrate()` dan dipenuhi dengan `actual` di setiap target yang didukung.
