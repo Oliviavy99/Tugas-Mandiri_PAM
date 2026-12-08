@@ -93,7 +93,11 @@ fun pindahTab(nav: NavController, route: Any) {
 }
 
 @Composable
-fun App(database: AppDatabase, pemberitahu: Pemberitahu) {
+fun App(
+    database: AppDatabase,
+    pemberitahu: Pemberitahu,
+    tombolFoto: @Composable () -> Unit = {}
+) {
     val navController = rememberNavController()
     val sumberJaringan = remember { SumberLaporanJaringan() }
     val sumberOffline = remember(database, sumberJaringan) {
@@ -206,6 +210,7 @@ fun App(database: AppDatabase, pemberitahu: Pemberitahu) {
                             OutlinedButton(onClick = { tampilkanContohLama = true }) {
                                 Text("Buka contoh tugas sebelumnya")
                             }
+                            tombolFoto()
                         }
                     }
                 }

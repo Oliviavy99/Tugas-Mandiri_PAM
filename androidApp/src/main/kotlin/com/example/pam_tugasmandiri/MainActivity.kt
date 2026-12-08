@@ -27,7 +27,9 @@ class MainActivity : ComponentActivity() {
         ) { diizinkan -> pemberitahu.hasilPermintaanIzin(diizinkan) }
         pemberitahu = PemberitahuAndroid(this) { izin -> permissionLauncher.launch(izin) }
         setContent {
-            App(database, pemberitahu)
+            App(database, pemberitahu) {
+                TombolFoto(this@MainActivity)
+            }
         }
     }
 
