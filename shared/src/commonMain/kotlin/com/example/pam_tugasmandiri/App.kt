@@ -32,6 +32,7 @@ import androidx.navigation.toRoute
 import com.example.pam_tugasmandiri.db.AppDatabase
 import com.example.pam_tugasmandiri.db.DrafLaporanRepository
 import com.example.pam_tugasmandiri.db.LaporanRepository
+import com.example.pam_tugasmandiri.platform.Pemberitahu
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.ui.FormLaporanScreen
@@ -92,7 +93,7 @@ fun pindahTab(nav: NavController, route: Any) {
 }
 
 @Composable
-fun App(database: AppDatabase) {
+fun App(database: AppDatabase, pemberitahu: Pemberitahu) {
     val navController = rememberNavController()
     val sumberJaringan = remember { SumberLaporanJaringan() }
     val sumberOffline = remember(database, sumberJaringan) {
@@ -170,7 +171,8 @@ fun App(database: AppDatabase) {
                             FormLaporanScreen(
                                 selesai = { navController.popBackStack() },
                                 sumber = sumberJaringan,
-                                repositoryDraf = repositoryDraf
+                                repositoryDraf = repositoryDraf,
+                                pemberitahu = pemberitahu
                             )
                         }
                     }

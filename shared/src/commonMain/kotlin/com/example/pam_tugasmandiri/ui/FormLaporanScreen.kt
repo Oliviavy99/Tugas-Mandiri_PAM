@@ -7,7 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
@@ -15,21 +15,21 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pam_tugasmandiri.db.DrafLaporanRepository
 import com.example.pam_tugasmandiri.network.SumberLaporan
 import com.example.pam_tugasmandiri.network.SumberLaporanJaringan
+import com.example.pam_tugasmandiri.platform.Pemberitahu
+import com.example.pam_tugasmandiri.platform.PemberitahuPalsu
 
 @Composable
 fun FormLaporanScreen(
     selesai: () -> Unit,
     sumber: SumberLaporan = SumberLaporanJaringan(),
     repositoryDraf: DrafLaporanRepository? = null,
+    pemberitahu: Pemberitahu = PemberitahuPalsu(),
     viewModel: FormLaporanViewModel = viewModel {
-        FormLaporanViewModel(sumber, repositoryDraf)
+        FormLaporanViewModel(sumber, repositoryDraf, pemberitahu)
     }
 ) {
     val state by viewModel.uiState.collectAsState()
 
-    LaunchedEffect(state.pesan) {
-        if (state.pesan == "Laporan terkirim") selesai()
-    }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         KolomTeks(
@@ -66,6 +66,11 @@ fun FormLaporanScreen(
 
         state.pesan?.let { pesan ->
             Text(pesan)
+        }
+        if (state.pesan == "Laporan terkirim") {
+            Button(onClick = selesai) {
+                Text("Kembali ke daftar")
+            }
         }
 
         OutlinedButton(

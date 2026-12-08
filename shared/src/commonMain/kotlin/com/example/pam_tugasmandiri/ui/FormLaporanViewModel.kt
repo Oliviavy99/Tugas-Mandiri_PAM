@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pam_tugasmandiri.db.DrafLaporanRepository
 import com.example.pam_tugasmandiri.model.Laporan
+import com.example.pam_tugasmandiri.platform.Pemberitahu
+import com.example.pam_tugasmandiri.platform.PemberitahuPalsu
 import com.example.pam_tugasmandiri.network.SumberLaporan
 import com.example.pam_tugasmandiri.network.SumberLaporanJaringan
 import com.example.pam_tugasmandiri.network.pesanUntuk
@@ -18,7 +20,8 @@ import kotlinx.coroutines.launch
 @OptIn(FlowPreview::class)
 class FormLaporanViewModel(
     private val sumber: SumberLaporan = SumberLaporanJaringan(),
-    private val repositoryDraf: DrafLaporanRepository? = null
+    private val repositoryDraf: DrafLaporanRepository? = null,
+    private val pemberitahu: Pemberitahu = PemberitahuPalsu()
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
@@ -76,6 +79,7 @@ class FormLaporanViewModel(
             try {
                 val pesan = sumber.kirim(laporan)
                 repositoryDraf?.hapus()
+                pemberitahu.tampilkan("Laporan terkirim", laporan.judul)
                 _uiState.value = FormLaporanUiState(pesan = pesan)
             } catch (e: CancellationException) {
                 throw e

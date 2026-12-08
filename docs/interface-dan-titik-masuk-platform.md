@@ -32,3 +32,11 @@ class PemberitahuPalsu : Pemberitahu {
 ```
 
 Tes common memastikan setiap pesan direkam dalam urutan pemanggilan.
+
+## Nomor 3 — Interface dan implementasi fitur kelompok
+
+Fitur yang dipakai adalah notifikasi status laporan. `Pemberitahu` menjadi kontrak bersama dan diinjeksi dari titik masuk platform: Android membuat `PemberitahuAndroid` di `MainActivity`, sedangkan iOS membuat `PemberitahuIOS` di `MainViewController`. Fake tetap dapat diinjeksi untuk pengujian.
+
+Notifikasi dipanggil setelah laporan berhasil dikirim. Android membuat channel `status_laporan` dan meminta izin `POST_NOTIFICATIONS` pada Android 13+ saat notifikasi pertama kali diperlukan. iOS meminta otorisasi melalui `UNUserNotificationCenter`. Jika izin ditolak, pengiriman laporan tetap berhasil dan pesan `Laporan terkirim` tetap terlihat pada form; penolakan izin tidak mengubah hasil pengiriman.
+
+Bukti uji Android setelah izin notifikasi ditolak: [status pengiriman tetap terlihat](../screenshots/demo-notifikasi-ditolak.png).
