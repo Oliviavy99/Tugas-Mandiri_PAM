@@ -1,0 +1,17 @@
+# Bagian 3 — Izin kamera dan foto bukti
+
+## Nomor 2 — Uji tiga jalur dan rekaman layar
+
+Jalankan pengujian pada HP Android agar dialog izin dan aplikasi kamera berasal dari perangkat. Buka tab **Profil**, lalu tekan **Ambil foto bukti**.
+
+1. **Diizinkan:** pilih Izinkan, ambil foto di kamera, lalu pastikan pesan foto berhasil diambil tampil.
+2. **Ditolak sekali:** mulai dari data aplikasi yang bersih, tekan tombol foto, pilih Jangan izinkan satu kali, lalu pastikan dialog penolakan tampil dan kamera tidak terbuka.
+3. **Ditolak dua kali:** mulai dari data bersih, tekan tombol foto dan tolak; tekan tombol lagi dan tolak permintaan kedua. Pastikan dialog menawarkan **Buka Pengaturan**. Jalur ini bergantung pada keputusan sistem Android untuk menganggap izin ditolak permanen.
+
+Rekam setiap jalur sebagai video terpisah dan simpan di `screenshots/` dengan nama:
+
+- `izin-kamera-diizinkan.mp4`
+- `izin-kamera-ditolak-sekali.mp4`
+- `izin-kamera-ditolak-dua-kali.mp4`
+
+**Status bukti:** belum direkam. Lingkungan ini tidak menyediakan `adb` (`adb devices` gagal karena perintah tidak ditemukan), sehingga saya tidak dapat memasang aplikasi atau merekam layar perangkat. Jangan anggap jalur kamera sudah diuji secara langsung; build Android berhasil, tetapi pengujian izin perlu dilakukan di HP.
