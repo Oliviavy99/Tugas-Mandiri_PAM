@@ -1,4 +1,3 @@
-
 package com.example.pam_tugasmandiri.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.pam_tugasmandiri.network.SumberLaporanOffline
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -27,7 +27,8 @@ fun LayarDaftar(
     onBukaForm: () -> Unit,
     onBukaAsisten: () -> Unit,
     onBukaProfil: () -> Unit,
-    viewModel: DaftarLaporanViewModel = viewModel { DaftarLaporanViewModel() }
+    sumberOffline: SumberLaporanOffline,
+    viewModel: DaftarLaporanViewModel = viewModel { DaftarLaporanViewModel(sumberOffline) }
 ) {
     val state by viewModel.uiState.collectAsState()
 
@@ -43,13 +44,19 @@ fun LayarDaftar(
             style = MaterialTheme.typography.titleLarge
         )
 
-        when (val current = state) {
-            DaftarLaporanUiState.Memuat -> {
+        state.pesanOffline?.let { pesan ->
+            Text(pesan, color = MaterialTheme.colorScheme.tertiary)
+        }
+
+        when {
+            state.sedangMemuat && state.laporan.isEmpty() -> {
                 CircularProgressIndicator()
                 Text("Memuat laporan...")
             }
 
-            is DaftarLaporanUiState.Berhasil -> current.laporan.forEach { laporan ->
+            state.laporan.isEmpty() -> Text("Belum ada laporan tersimpan.")
+
+            else -> state.laporan.forEach { laporan ->
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
                     if (laporan.lokasi.isNotBlank()) {
@@ -69,18 +76,14 @@ fun LayarDaftar(
                     }
                 }
             }
+        }
 
-            is DaftarLaporanUiState.Gagal -> {
-                Text(
-                    text = "Gagal memuat laporan: ${current.pesan}",
-                    color = MaterialTheme.colorScheme.error
-                )
-                Button(onClick = viewModel::muat, modifier = Modifier.fillMaxWidth()) {
-                    Text("Coba lagi")
-                }
-            }
-
-            DaftarLaporanUiState.Kosong -> Text("Belum ada laporan.")
+        Button(
+            onClick = viewModel::segarkan,
+            enabled = !state.sedangMenyegarkan,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(if (state.sedangMenyegarkan) "Menyegarkan..." else "Segarkan daftar")
         }
 
         Button(

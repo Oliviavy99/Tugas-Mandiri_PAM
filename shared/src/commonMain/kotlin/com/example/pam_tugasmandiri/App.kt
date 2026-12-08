@@ -29,6 +29,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.toRoute
+import com.example.pam_tugasmandiri.db.AppDatabase
+
+import com.example.pam_tugasmandiri.db.LaporanRepository
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.ui.FormLaporanScreen
@@ -36,6 +39,8 @@ import com.example.pam_tugasmandiri.ui.LayarDaftar
 import com.example.pam_tugasmandiri.ui.LayarDetail
 import com.example.pam_tugasmandiri.ui.LayarRuteSederhana
 import com.example.pam_tugasmandiri.ui.SapaanPelapor
+import com.example.pam_tugasmandiri.network.SumberLaporanJaringan
+import com.example.pam_tugasmandiri.network.SumberLaporanOffline
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -87,8 +92,13 @@ fun pindahTab(nav: NavController, route: Any) {
 }
 
 @Composable
-fun App() {
+fun App(database: AppDatabase) {
     val navController = rememberNavController()
+    val sumberJaringan = remember { SumberLaporanJaringan() }
+    val sumberOffline = remember(database, sumberJaringan) {
+        SumberLaporanOffline(LaporanRepository(database), sumberJaringan)
+    }
+
     val backStackEntry by navController.currentBackStackEntryAsState()
     var tampilkanContohLama by remember { mutableStateOf(false) }
 
@@ -140,7 +150,8 @@ fun App() {
                             onBukaDetail = { id -> navController.navigate(RuteDetail(id)) },
                             onBukaForm = { navController.navigate(RuteForm) },
                             onBukaAsisten = { navController.navigate(RuteAsisten) },
-                            onBukaProfil = { navController.navigate(RuteProfil) }
+                            onBukaProfil = { navController.navigate(RuteProfil) },
+                            sumberOffline = sumberOffline
                         )
                     }
 
