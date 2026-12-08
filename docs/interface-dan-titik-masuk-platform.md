@@ -1,0 +1,14 @@
+# Bagian 2 — Interface dan titik masuk platform
+
+## Nomor 1 — Prediksi `gedungTerdekat`
+
+Fungsi memilih entri dengan nilai `(lat - posisi.lat)^2 + (lon - posisi.lon)^2` terkecil. Posisi dari contoh adalah `(1.2, 2.4)`. Sebelum Run, saya menambahkan gedung keempat `GKU 3` pada koordinat `(1.0, 2.0)` dan memprediksi hasil `GKU 3`.
+
+| Gedung | Koordinat | Jarak kuadrat |
+|---|---:|---:|
+| GKU 1 | `(1.0, 1.0)` | `2.0` |
+| GKU 2 | `(3.0, 3.0)` | `3.6` |
+| Labtek 1 | `(4.0, 1.0)` | `9.8` |
+| GKU 3 | `(1.0, 2.0)` | `0.2` |
+
+Hasil yang diprediksi adalah `GKU 3`, karena nilai jarak kuadratnya paling kecil.
