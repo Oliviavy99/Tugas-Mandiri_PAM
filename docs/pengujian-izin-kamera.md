@@ -15,3 +15,7 @@ Rekam setiap jalur sebagai video terpisah dan simpan di `screenshots/` dengan na
 - `izin-kamera-ditolak-dua-kali.mp4`
 
 **Status bukti:** belum direkam. Lingkungan ini tidak menyediakan `adb` (`adb devices` gagal karena perintah tidak ditemukan), sehingga saya tidak dapat memasang aplikasi atau merekam layar perangkat. Jangan anggap jalur kamera sudah diuji secara langsung; build Android berhasil, tetapi pengujian izin perlu dilakukan di HP.
+
+## Nomor 4 — Mengulang dialog izin
+
+Untuk mengulang pengujian dari awal, buka **Setelan Android → Aplikasi → PAM Tugas Mandiri → Penyimpanan → Hapus data**, atau uninstall aplikasi lalu instal ulang. Ini menghapus penghitung permintaan izin yang disimpan aplikasi dan mereset keputusan izin untuk instalasi tersebut. Setelah reset, buka Profil dan tekan **Ambil foto bukti** untuk memulai jalur uji yang diinginkan.
