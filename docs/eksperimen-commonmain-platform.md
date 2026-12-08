@@ -45,3 +45,9 @@ Sebagai contoh fitur untuk tema kelompok, dipilih **getar/haptic**. Tabel ini me
 | Getar/haptic | `VibratorManager` (API 31+) atau `Vibrator` untuk versi lama, dengan `VibrationEffect`; deklarasikan izin `VIBRATE` | `UIImpactFeedbackGenerator` dari UIKit, misalnya gaya medium | Tidak tersedia; tampilkan `Desktop tidak mendukung getar` ke log |
 
 Implementasinya dapat diekspos dari `commonMain` lewat `expect fun vibrate()` dan dipenuhi dengan `actual` di setiap target yang didukung.
+
+## Nomor 4 — Ringkasan Langkah 1 dan 2 Modul 8
+
+- Kode `commonMain` hanya memakai API yang tersedia lintas target; API Android/iOS khusus ditempatkan pada source set platform.
+- `expect` adalah deklarasi bersama tanpa implementasi. Setiap target yang mendukung fitur menyediakan satu `actual` yang cocok persis dalam nama, paket, parameter, dan tipe kembalian.
+- Jika suatu target tidak memiliki `actual`, kompilasi target tersebut gagal. Jika sebuah target memang tidak mendukung fitur, implementasinya tetap harus memenuhi kontrak, misalnya dengan no-op atau pesan informatif.
