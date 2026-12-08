@@ -15,6 +15,23 @@ Unresolved reference 'android'
 Unresolved reference 'Context'
 ```
 
-` :shared:compileAndroidMain` sendiri berhasil karena source set Android memiliki Android SDK di classpath; karena itu kompilasi metadata commonMain yang menunjukkan batas platform dengan jelas. Berkas probe sudah dihapus setelah error dicatat.
+`:shared:compileAndroidMain` sendiri berhasil karena source set Android memiliki Android SDK di classpath; karena itu kompilasi metadata commonMain yang menunjukkan batas platform dengan jelas. Berkas probe sudah dihapus setelah error dicatat.
 
 Kompilasi metadata juga menampilkan dua error lain yang tetap muncul setelah probe dihapus: `Unresolved reference 'IO'` dan `Unresolved reference 'id'` di `App.kt`. Keduanya bukan akibat eksperimen import ini.
+
+## Nomor 2 — `actual` desktop yang dihapus sementara
+
+Perintah pada materi dicoba di proyek ini:
+
+```sh
+./gradlew :composeApp:run
+```
+
+Gradle berhenti sebelum kompilasi dengan pesan:
+
+```text
+Project not found
+Cannot locate tasks that match ':composeApp:run' as project 'composeApp' not found in root project 'PAM_TugasMandiri'.
+```
+
+Proyek ini memiliki modul `shared` dan `androidApp`, tetapi tidak memiliki modul `composeApp` maupun source set `desktopMain`. Karena itu tidak ada `actual fun vibrate()` desktop yang bisa dihapus atau dikembalikan di sini. Error missing-`actual` dari video hanya dapat direproduksi pada proyek yang memiliki target desktop; tidak ada kode desktop yang ditambahkan atau diubah.
