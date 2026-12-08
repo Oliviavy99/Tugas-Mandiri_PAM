@@ -4,6 +4,7 @@ data class FormLaporanUiState(
     val judul: String = "",
     val lokasi: String = "",
     val deskripsi: String = "",
+    val foto: ByteArray? = null,
     val prioritas: Int = 3,
     val sedangMengirim: Boolean = false,
     val pesan: String? = null

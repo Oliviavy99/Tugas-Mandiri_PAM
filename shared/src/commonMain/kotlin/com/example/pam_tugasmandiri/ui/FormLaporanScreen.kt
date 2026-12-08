@@ -17,6 +17,7 @@ import com.example.pam_tugasmandiri.network.SumberLaporan
 import com.example.pam_tugasmandiri.network.SumberLaporanJaringan
 import com.example.pam_tugasmandiri.platform.Pemberitahu
 import com.example.pam_tugasmandiri.platform.PemberitahuPalsu
+import com.example.pam_tugasmandiri.platform.rememberAmbilFoto
 
 @Composable
 fun FormLaporanScreen(
@@ -29,7 +30,7 @@ fun FormLaporanScreen(
     }
 ) {
     val state by viewModel.uiState.collectAsState()
-
+    val ambilFoto = rememberAmbilFoto(viewModel::lampirkanFoto)
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         KolomTeks(
@@ -54,6 +55,13 @@ fun FormLaporanScreen(
             value = state.deskripsi,
             onValueChange = viewModel::ubahDeskripsi
         )
+
+        Button(onClick = ambilFoto) {
+            Text("Ambil foto bukti")
+        }
+        state.foto?.let { foto ->
+            Text("Foto terlampir, ${foto.size / 1024} KB")
+        }
 
         Text("Pratinjau: ${state.judul} di ${state.lokasi}")
 

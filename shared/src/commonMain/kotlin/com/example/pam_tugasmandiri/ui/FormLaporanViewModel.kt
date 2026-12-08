@@ -62,6 +62,15 @@ class FormLaporanViewModel(
         _uiState.update { it.copy(deskripsi = teks, pesan = null) }
     }
 
+    fun lampirkanFoto(foto: ByteArray?) {
+        _uiState.update {
+            it.copy(
+                foto = foto,
+                pesan = if (foto == null) "Foto tidak diambil" else null
+            )
+        }
+    }
+
     fun kirim() {
         val form = _uiState.value
         if (!form.bisaKirim) return
