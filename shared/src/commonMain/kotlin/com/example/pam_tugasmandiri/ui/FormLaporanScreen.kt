@@ -12,11 +12,18 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.pam_tugasmandiri.db.DrafLaporanRepository
+import com.example.pam_tugasmandiri.network.SumberLaporan
+import com.example.pam_tugasmandiri.network.SumberLaporanJaringan
 
 @Composable
 fun FormLaporanScreen(
     selesai: () -> Unit,
-    viewModel: FormLaporanViewModel = viewModel()
+    sumber: SumberLaporan = SumberLaporanJaringan(),
+    repositoryDraf: DrafLaporanRepository? = null,
+    viewModel: FormLaporanViewModel = viewModel {
+        FormLaporanViewModel(sumber, repositoryDraf)
+    }
 ) {
     val state by viewModel.uiState.collectAsState()
 

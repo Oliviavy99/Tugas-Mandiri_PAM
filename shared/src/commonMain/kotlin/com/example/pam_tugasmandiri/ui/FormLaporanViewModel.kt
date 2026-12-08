@@ -2,21 +2,50 @@ package com.example.pam_tugasmandiri.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.pam_tugasmandiri.db.DrafLaporanRepository
 import com.example.pam_tugasmandiri.model.Laporan
 import com.example.pam_tugasmandiri.network.SumberLaporan
 import com.example.pam_tugasmandiri.network.SumberLaporanJaringan
 import com.example.pam_tugasmandiri.network.pesanUntuk
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+@OptIn(FlowPreview::class)
 class FormLaporanViewModel(
-    private val sumber: SumberLaporan = SumberLaporanJaringan()
+    private val sumber: SumberLaporan = SumberLaporanJaringan(),
+    private val repositoryDraf: DrafLaporanRepository? = null
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
+
+    init {
+        repositoryDraf?.ambil()?.let { draf ->
+            _uiState.update {
+                it.copy(
+                    judul = draf.judul,
+                    lokasi = draf.lokasi,
+                    deskripsi = draf.deskripsi
+                )
+            }
+        }
+
+        repositoryDraf?.let { penyimpanan ->
+            viewModelScope.launch {
+                _uiState.debounce(500).collect { state ->
+                    if (state.judul.isBlank() && state.lokasi.isBlank() && state.deskripsi.isBlank()) {
+                        penyimpanan.hapus()
+                    } else {
+                        penyimpanan.simpan(state.judul, state.lokasi, state.deskripsi)
+                    }
+                }
+            }
+        }
+    }
 
     fun ubahJudul(teks: String) {
         _uiState.update { it.copy(judul = teks.take(40), pesan = null) }
@@ -46,6 +75,7 @@ class FormLaporanViewModel(
 
             try {
                 val pesan = sumber.kirim(laporan)
+                repositoryDraf?.hapus()
                 _uiState.value = FormLaporanUiState(pesan = pesan)
             } catch (e: CancellationException) {
                 throw e
@@ -61,6 +91,7 @@ class FormLaporanViewModel(
     fun kosongkan() {
         if (!_uiState.value.sedangMengirim) {
             _uiState.value = FormLaporanUiState()
+            repositoryDraf?.hapus()
         }
     }
 }

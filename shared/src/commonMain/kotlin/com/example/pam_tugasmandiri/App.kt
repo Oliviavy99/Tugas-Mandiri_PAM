@@ -30,7 +30,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.toRoute
 import com.example.pam_tugasmandiri.db.AppDatabase
-
+import com.example.pam_tugasmandiri.db.DrafLaporanRepository
 import com.example.pam_tugasmandiri.db.LaporanRepository
 import com.example.pam_tugasmandiri.model.SumberLaporanPalsu
 import com.example.pam_tugasmandiri.model.StatusLaporan
@@ -98,6 +98,7 @@ fun App(database: AppDatabase) {
     val sumberOffline = remember(database, sumberJaringan) {
         SumberLaporanOffline(LaporanRepository(database), sumberJaringan)
     }
+    val repositoryDraf = remember(database) { DrafLaporanRepository(database) }
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     var tampilkanContohLama by remember { mutableStateOf(false) }
@@ -166,7 +167,11 @@ fun App(database: AppDatabase) {
                             Button(onClick = { navController.popBackStack() }) {
                                 Text("Kembali")
                             }
-                            FormLaporanScreen(selesai = { navController.popBackStack() })
+                            FormLaporanScreen(
+                                selesai = { navController.popBackStack() },
+                                sumber = sumberJaringan,
+                                repositoryDraf = repositoryDraf
+                            )
                         }
                     }
 
