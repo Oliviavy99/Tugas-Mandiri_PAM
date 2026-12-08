@@ -1,10 +1,10 @@
 package com.example.pam_tugasmandiri
 
 import android.Manifest
-
+import android.content.Intent
 import android.content.pm.PackageManager
-
-
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,6 +21,9 @@ import androidx.compose.runtime.setValue
 @Composable
 fun TombolFoto(activity: ComponentActivity) {
     var dialog by remember { mutableStateOf<DialogFoto?>(null) }
+    val preferensi = remember(activity) {
+        activity.getSharedPreferences("izin_foto", 0)
+    }
 
     val kameraLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.TakePicturePreview()
@@ -34,7 +37,15 @@ fun TombolFoto(activity: ComponentActivity) {
         if (diizinkan) {
             kameraLauncher.launch(null)
         } else {
-            dialog = DialogFoto.IzinDitolak
+            val jumlahPermintaan = preferensi.getInt(KUNCI_JUMLAH_PERMINTAAN, 0)
+            dialog = if (
+                jumlahPermintaan >= 2 &&
+                !activity.shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
+            ) {
+                DialogFoto.BukaPengaturan
+            } else {
+                DialogFoto.IzinDitolak
+            }
         }
     }
 
@@ -44,7 +55,18 @@ fun TombolFoto(activity: ComponentActivity) {
                 activity.checkSelfPermission(Manifest.permission.CAMERA) ==
                     PackageManager.PERMISSION_GRANTED -> kameraLauncher.launch(null)
 
-                else -> izinLauncher.launch(Manifest.permission.CAMERA)
+                preferensi.getInt(KUNCI_JUMLAH_PERMINTAAN, 0) >= 2 &&
+                    !activity.shouldShowRequestPermissionRationale(Manifest.permission.CAMERA) -> {
+                    dialog = DialogFoto.BukaPengaturan
+                }
+
+                else -> {
+                    val jumlahPermintaan = preferensi.getInt(KUNCI_JUMLAH_PERMINTAAN, 0)
+                    preferensi.edit()
+                        .putInt(KUNCI_JUMLAH_PERMINTAAN, jumlahPermintaan + 1)
+                        .apply()
+                    izinLauncher.launch(Manifest.permission.CAMERA)
+                }
             }
         }
     ) {
@@ -63,6 +85,31 @@ fun TombolFoto(activity: ComponentActivity) {
             }
         )
 
+        DialogFoto.BukaPengaturan -> AlertDialog(
+            onDismissRequest = { dialog = null },
+            title = { Text("Izin kamera diperlukan") },
+            text = {
+                Text("Izin kamera telah ditolak. Buka pengaturan aplikasi untuk mengaktifkannya.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        dialog = null
+                        activity.startActivity(
+                            Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.fromParts("package", activity.packageName, null)
+                            )
+                        )
+                    }
+                ) {
+                    Text("Buka Pengaturan")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { dialog = null }) { Text("Batal") }
+            }
+        )
 
         DialogFoto.FotoDiambil -> AlertDialog(
             onDismissRequest = { dialog = null },
@@ -79,5 +126,8 @@ fun TombolFoto(activity: ComponentActivity) {
 
 private enum class DialogFoto {
     IzinDitolak,
+    BukaPengaturan,
     FotoDiambil
 }
+
+private const val KUNCI_JUMLAH_PERMINTAAN = "jumlah_permintaan_kamera"
