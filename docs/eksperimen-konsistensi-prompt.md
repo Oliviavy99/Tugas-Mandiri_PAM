@@ -6,7 +6,7 @@ Prompt sederhana untuk baseline:
 
 > Bantu tangani laporan kampus: AC ruang kelas tidak dingin.
 
-Kirim prompt sederhana tiga kali. Setelah itu, kirim prompt empat bagian yang dibuat `susunPrompt("AC ruang kelas tidak dingin")` sebanyak tiga kali. Bandingkan konsistensi ringkasan, kategori, tindak lanjut, klarifikasi, dan fakta yang dikarang.
+Kirim prompt sederhana tiga kali. Setelah itu, kirim prompt empat bagian yang dibuat `susunPrompt("AC ruang kelas tidak dingin")` sebanyak tiga kali. Bandingkan apakah setiap hasil mematuhi JSON tiga field (`kategori`, `gedung`, `urgensi`), konsistensi klasifikasi, dan apakah ada fakta yang dikarang.
 
 | Jenis prompt | Percobaan 1 | Percobaan 2 | Percobaan 3 |
 |---|---|---|---|

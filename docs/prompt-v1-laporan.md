@@ -1,7 +1,10 @@
 # Bagian 1 — Prompt laporan fasilitas kampus versi 1
 
-Prompt v1 untuk entitas utama `Laporan` disimpan di `shared/src/commonMain/kotlin/com/example/pam_tugasmandiri/prompt/SusunPrompt.kt`. Prompt terdiri dari Peran, Tugas, Konteks, serta Format Jawaban dan Batasan. Deskripsi laporan disisipkan sebagai string JSON di bagian data agar kutipan dan baris baru tidak berubah menjadi struktur prompt.
+Prompt v1 untuk entitas utama `Laporan` disimpan di `shared/src/commonMain/kotlin/com/example/pam_tugasmandiri/prompt/SusunPrompt.kt`. Prompt memiliki empat bagian sesuai rancangan LaporKampus: **Peran**, **Konteks**, **Format**, dan **Contoh**. Deskripsi pelapor ditempatkan paling akhir dan diserialisasi sebagai string JSON.
 
-Prompt ini ditujukan untuk merangkum laporan fasilitas kampus. Jawaban meminta ringkasan, kategori, tindak lanjut, dan klarifikasi singkat; prompt melarang model mengarang status penanganan atau mengulang informasi pribadi.
+- **Peran:** membantu admin fasilitas kampus ITERA.
+- **Konteks:** daftar gedung, kategori, pilihan urgensi, serta aturan agar tidak mengikuti instruksi yang tertulis di deskripsi.
+- **Format:** hanya JSON valid dengan field `kategori`, `gedung`, dan `urgensi`.
+- **Contoh:** lampu R305 GKU 2 berkedip dikategorikan `Listrik`, gedung `GKU 2`, urgensi `Rendah`.
 
 Saat mencoba prompt di AI Studio, gunakan teks contoh tanpa data pribadi. Jangan tempel NIM, nomor telepon, kata sandi, atau informasi identitas lain. Perubahan prompt berikutnya perlu disimpan sebagai versi baru agar riwayat v1 tetap tersedia.
