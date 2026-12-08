@@ -37,6 +37,15 @@ Tes common memastikan setiap pesan direkam dalam urutan pemanggilan.
 
 Fitur yang dipakai adalah notifikasi status laporan. `Pemberitahu` menjadi kontrak bersama dan diinjeksi dari titik masuk platform: Android membuat `PemberitahuAndroid` di `MainActivity`, sedangkan iOS membuat `PemberitahuIOS` di `MainViewController`. Fake tetap dapat diinjeksi untuk pengujian.
 
-Notifikasi dipanggil setelah laporan berhasil dikirim. Android membuat channel `status_laporan` dan meminta izin `POST_NOTIFICATIONS` pada Android 13+ saat notifikasi pertama kali diperlukan. iOS meminta otorisasi melalui `UNUserNotificationCenter`. Jika izin ditolak, pengiriman laporan tetap berhasil dan pesan `Laporan terkirim` tetap terlihat pada form; penolakan izin tidak mengubah hasil pengiriman.
+Notifikasi dipanggil setelah laporan berhasil dikirim. Android membuat channel `status_laporan` sekali saat `PemberitahuAndroid` dibuat pada startup, lalu meminta izin `POST_NOTIFICATIONS` pada Android 13+ saat notifikasi pertama kali diperlukan. iOS meminta otorisasi melalui `UNUserNotificationCenter`. Jika izin ditolak, pengiriman laporan tetap berhasil dan pesan `Laporan terkirim` tetap terlihat pada form; penolakan izin tidak mengubah hasil pengiriman.
 
 Bukti uji Android setelah izin notifikasi ditolak: [status pengiriman tetap terlihat](../screenshots/demo-notifikasi-ditolak.png).
+
+## Nomor 4 — Tabel pola fitur platform
+
+| Pola | Notifikasi status laporan |
+|---|---|
+| Diminta kapan | Setelah laporan pertama berhasil dikirim, saat konteks kebutuhan notifikasi sudah jelas |
+| Kalau ditolak | Jangan tampilkan notifikasi; laporan tetap terkirim dan pesan status tetap terlihat di form |
+| Desktop | Cetak `[Notifikasi] $judul: $isi` ke log; proyek ini belum memiliki target desktop |
+| Versi palsu | `PemberitahuPalsu` menyimpan `"$judul: $isi"` dalam `mutableListOf<String>()`; common test memverifikasi urutan pesan |
